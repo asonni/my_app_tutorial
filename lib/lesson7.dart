@@ -17,9 +17,9 @@ class App extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       body: SafeArea(
-        child: SingleChildScrollView(
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 16),
+          child: ListView(
             children: [
               const ItemWidget(title: 'Item 1'),
               const SizedBox(height: 16),
@@ -51,18 +51,15 @@ class ItemWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Center(
-      child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 16),
-        child: Container(
-          width: double.infinity,
-          height: 120,
-          decoration: BoxDecoration(
-            color: Colors.amber,
-            borderRadius: BorderRadius.circular(16),
-            border: Border.all(color: Colors.black26, width: 1),
-          ),
-          child: Center(child: Text(title)),
+      child: Container(
+        width: double.infinity,
+        height: 120,
+        decoration: BoxDecoration(
+          color: Colors.amber,
+          borderRadius: BorderRadius.circular(16),
+          border: Border.all(color: Colors.black26, width: 1),
         ),
+        child: Center(child: Text(title)),
       ),
     );
   }
